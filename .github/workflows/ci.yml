@@ -1,0 +1,14 @@
+# CI du service : compilation et tests à chaque pull request et à chaque fusion sur main.
+# Le nom du job (ci) donne le check obligatoire "ci / build".
+# Naulan ajoutera ici le job de déploiement en recette (T04).
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    uses: Equipe-ProjetSIGL2/.github/.github/workflows/ci-java.yml@main
